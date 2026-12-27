@@ -1,0 +1,96 @@
+name: Bug report
+description: Report something that is broken or behaving unexpectedly in codeshot
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for taking the time to report a bug! Please fill in the details below so we can
+        reproduce and fix it quickly. For security issues, use the private vulnerability
+        reporting in the Security tab instead of a public issue.
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Describe the bug
+      description: A clear and concise description of what went wrong.
+      placeholder: "Running codeshot on my config produces ..."
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduction
+    attributes:
+      label: Steps to reproduce
+      description: Include the command and a minimal JSON config that triggers the problem.
+      value: |
+        1. Save this config as `repro.json`:
+           ```json
+           {}
+           ```
+        2. Run: `python codeshot.py repro.json -d out`
+        3. Observe: ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected behavior
+      description: What did you expect to happen?
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual
+    attributes:
+      label: Actual behavior / logs
+      description: Paste the full error message or output, and attach screenshots if useful.
+      render: text
+    validations:
+      required: false
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Config used
+      description: Paste the JSON config (remove any sensitive code or secrets first).
+      render: json
+    validations:
+      required: false
+
+  - type: input
+    id: version
+    attributes:
+      label: codeshot version
+      description: Output of `codeshot --version` or `python codeshot.py --version`.
+      placeholder: "0.1.0"
+    validations:
+      required: false
+
+  - type: input
+    id: python
+    attributes:
+      label: Python, Pillow, and Pygments versions
+      placeholder: "Python 3.12.1, Pillow 10.2.0, Pygments 2.17.2"
+    validations:
+      required: false
+
+  - type: input
+    id: os
+    attributes:
+      label: Operating system
+      placeholder: "Ubuntu 24.04 / macOS 14 / Windows 11 / Termux"
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues to avoid duplicates
+          required: true
+        - label: I removed any secrets or private code from the config and logs
+          required: true

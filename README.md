@@ -288,8 +288,15 @@ example PNGs are generated successfully.
 
 ## Contributing
 
-Issues and pull requests are welcome. Please run the test suite and `ruff check .` before
-submitting a change, and keep generated example images in sync with `examples/images.json`.
+Issues and pull requests are welcome. Please use the bug report and feature request issue
+templates, and the pull request template when opening a PR. Run the test suite and
+`ruff check .` before submitting a change, and keep generated example images in sync with
+`examples/images.json`.
+
+This project follows a [Code of Conduct](CODE_OF_CONDUCT.md). To report a security problem,
+please follow the [Security Policy](SECURITY.md) and use private vulnerability reporting rather
+than a public issue. Release notes are drafted from `.github/RELEASE_TEMPLATE.md` and GitHub's
+automatic release-notes configuration in `.github/release.yml`.
 
 ## License
 

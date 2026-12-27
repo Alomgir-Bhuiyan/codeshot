@@ -1,0 +1,53 @@
+name: Feature request
+description: Suggest a new feature, option, theme, or improvement for codeshot
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for suggesting an improvement! Please describe the use case and how the feature
+        would fit into the existing config/CLI design.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem or use case
+      description: What are you trying to accomplish that is difficult or impossible today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Proposed solution
+      description: Describe the feature, CLI flag, config option, theme, or API you have in mind.
+    validations:
+      required: true
+
+  - type: textarea
+    id: example
+    attributes:
+      label: Example config or API
+      description: Show how you would like to use it, if applicable.
+      render: json
+    validations:
+      required: false
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Alternatives considered
+      description: Any workarounds or other approaches you have considered.
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checklist
+    attributes:
+      label: Checklist
+      options:
+        - label: I searched existing issues and discussions to avoid duplicates
+          required: true
+        - label: I am willing to help implement or test this feature
+          required: false
