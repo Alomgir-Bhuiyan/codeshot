@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "codeshot"
+version = "0.1.0"
+description = "Render syntax-highlighted code and diff snapshots to polished PNG images"
+readme = "README.md"
+requires-python = ">=3.9"
+license = { text = "MIT" }
+authors = [{ name = "Alomgir Bhuiyan" }]
+dependencies = ["Pillow>=9.0", "Pygments>=2.12"]
+
+[project.scripts]
+codeshot = "codeshot:main"
+
+[tool.setuptools]
+py-modules = ["codeshot"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py39"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
