@@ -1,33 +1,54 @@
-{
-  "_defaults": { "theme": "dark", "width": 800, "layout": ["header", "code"] },
-
-  "trivy": {
-    "output": "trivy-fix.png",
-    "title": ".github/workflows/trivy.yml",
-    "language": "bash",
-    "start_line": 82,
-    "code": [
-      "- if [ \"$TOTAL\" = \"0\" ]; then",
-      "+ if [ \"$STATUS\" != \"success\" ]; then",
-      "+   RESULT=\"Report unavailable\"",
-      "+ elif [ \"$TOTAL\" = \"0\" ]; then",
-      "    COLOR=3066993",
-      "    RESULT=\"No vulnerabilities found\"",
-      "  fi"
-    ]
-  },
-
-  "rust_error": {
-    "output": "rust-error-handling.png",
-    "title": "src/main.rs",
-    "language": "rust",
-    "code": [
-      "  async fn load(path: &str) -> std::io::Result<String> {",
-      "-     let data = tokio::fs::read_to_string(path).await.unwrap();",
-      "+     let data = tokio::fs::read_to_string(path).await?; // pass the error to the caller",
-      "      Ok(data)",
-      "  }"
-    ]
+[
+  {
+    "_defaults": {
+      "theme": "dark",
+      "colors": {},
+      "layout": [
+        "header",
+        "code"
+      ],
+      "font_path": "",
+      "font_size": 18,
+      "line_height": 28,
+      "line_numbers": true,
+      "signs": true,
+      "buttons": [
+        "view",
+        "menu"
+      ],
+      "word_diff": true,
+      "word_radius": 4,
+      "radius": 14,
+      "padding": 20,
+      "width": 800,
+      "scale": 2
+    },
+    "trivy": {
+      "output": "trivy-fix.png",
+      "title": ".github/workflows/trivy.yml",
+      "language": "bash",
+      "start_line": 82,
+      "code": [
+        "- if [ \"$TOTAL\" = \"0\" ]; then",
+        "+ if [ \"$STATUS\" != \"success\" ]; then",
+        "+   RESULT=\"Report unavailable\"",
+        "+ elif [ \"$TOTAL\" = \"0\" ]; then",
+        "    COLOR=3066993",
+        "    RESULT=\"No vulnerabilities found\"",
+        "  fi"
+      ]
+    },
+    "rust_error": {
+      "output": "rust-error-handling.png",
+      "title": "src/main.rs",
+      "language": "rust",
+      "code": [
+        "  async fn load(path: &str) -> std::io::Result<String> {",
+        "-     let data = tokio::fs::read_to_string(path).await.unwrap();",
+        "+     let data = tokio::fs::read_to_string(path).await?; // pass the error to the caller",
+        "      Ok(data)",
+        "  }"
+      ]
+    }
   }
-}
-
+]

@@ -63,12 +63,47 @@ class RenderTests(unittest.TestCase):
     def test_render_all_examples(self):
         config = os.path.join(os.path.dirname(codeshot.__file__), "examples", "images.json")
         with open(config, encoding="utf-8") as fh:
-            blocks = [k for k in json.load(fh) if k != "_defaults"]
+            data = json.load(fh)
+        expected = sum(
+            len([k for k in entry if k != "_defaults"])
+            for entry in (data if isinstance(data, list) else [data])
+        )
         out_dir = os.path.join(self.tmp.name, "out")
         created = codeshot.render_all(config, out_dir)
-        self.assertEqual(len(created), len(blocks))
+        self.assertEqual(len(created), expected)
         for name in ("trivy-fix.png", "rust-error-handling.png"):
             self.assertTrue(os.path.isfile(os.path.join(out_dir, name)))
+
+    def test_render_all_accepts_object_and_list_configs(self):
+        out_dir = os.path.join(self.tmp.name, "out")
+        config = os.path.join(self.tmp.name, "config.json")
+        block = {"code": ["  a = 1", "+ b = 2"], "title": "a.py"}
+        with open(config, "w", encoding="utf-8") as fh:
+            json.dump({"_defaults": {"theme": "light"}, "one": {**block, "output": "one.png"}}, fh)
+        self.assertEqual(len(codeshot.render_all(config, out_dir)), 1)
+        with open(config, "w", encoding="utf-8") as fh:
+            json.dump([
+                {"_defaults": {"theme": "light"}, "one": {**block, "output": "one.png"}},
+                {"two": {**block, "output": "two.png"}},
+            ], fh)
+        self.assertEqual(len(codeshot.render_all(config, out_dir)), 2)
+        self.assertTrue(os.path.isfile(os.path.join(out_dir, "two.png")))
+
+    def test_render_word_diff_and_buttons(self):
+        path = os.path.join(self.tmp.name, "word.png")
+        cfg = codeshot.Config(word_diff=True, word_radius=4, buttons=["view", "menu"])
+        codeshot.render("- let x = old_value;\n+ let x = new_value;\n", cfg, path)
+        with Image.open(path) as img:
+            self.assertEqual(img.mode, "RGBA")
+            self.assertGreater(img.height, 0)
+
+    def test_changed_ranges(self):
+        rows = codeshot.parse_rows("- let x = old;\n+ let x = new;\n", 1)
+        ranges = codeshot.changed_ranges(rows)
+        self.assertIn(0, ranges)
+        self.assertIn(1, ranges)
+        self.assertGreater(len(ranges[0]), 0)
+        self.assertGreater(len(ranges[1]), 0)
 
     def test_render_all_rejects_invalid_blocks(self):
         config = os.path.join(self.tmp.name, "bad.json")
